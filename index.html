@@ -264,7 +264,7 @@ function layout(){ // the printed page: 15 equal lines, the same text size and l
  L.forEach(d=>{d.style.width='max-content';d.style.transform=''});
  const n=L.map(d=>d.getBoundingClientRect().width); // natural widths, spaces at their tightest
  L.forEach((d,i)=>{const l=d.parentNode;let s=1;
-  if(n[i]>w)s=w/n[i];else if(!op&&!l.classList.contains('e')&&n[i]>w*.6)s=Math.min(1.12,w/n[i]);
+  if(n[i]>w)s=w/n[i];else if(!op&&n[i]>=w*(l.classList.contains('e')?.74:.6))s=Math.min(1.25,w/n[i]);
   if(!op)l.classList.toggle('c',n[i]<w*(l.classList.contains('e')?.74:.6)); // short lines sit in the middle
   d.style.width=w/s+'px';d.style.transform=s===1?'':`scaleX(${s})`});
 }
